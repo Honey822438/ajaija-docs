@@ -57,10 +57,10 @@ Start time: ______
 - [x] `npm test` passes. Basic loading/error states everywhere.
 
 ## Step 8 — Docs, video, submission (45 min)
-- [ ] **README.md**: what it is, live URL, test accounts, local setup (env vars, SQL files), how to run tests,
+- [x] **README.md**: what it is, live URL, test accounts, local setup (env vars, SQL files), how to run tests,
       supported file types, what works / what's incomplete / next 2–4 hours.
-- [ ] **ARCHITECTURE.md** (1 page): stack + why Supabase/RLS, data model, how access is enforced, deliberate scope cuts.
-- [ ] **AI_WORKFLOW.md**: tools used (Claude, Claude Code), where AI sped things up, **what you changed or rejected
+- [x] **ARCHITECTURE.md** (1 page): stack + why Supabase/RLS, data model, how access is enforced, deliberate scope cuts.
+- [x] **AI_WORKFLOW.md**: tools used (Claude, Claude Code), where AI sped things up, **what you changed or rejected
       and why** (real examples from your notes), how you verified (manual 2-browser test, automated tests, RLS checks).
 - [ ] Record **3–5 min Loom**: main flow → sharing in 2 browsers → file import → what you cut → key decisions → AI use.
       Put the link in `video.txt`.
