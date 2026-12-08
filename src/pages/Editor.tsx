@@ -86,7 +86,7 @@ export default function Editor({ userId }: { userId: string }) {
         <Link to="/">← Documents</Link>
         <span className="badge">{isOwner ? 'Owned by you' : `Shared with you by ${doc.owner?.email}`}</span>
         <span className={status === 'error' ? 'error' : 'muted'}>{statusText}</span>
-        {isOwner && <button onClick={() => setShowShare(true)}>Share</button>}
+        {isOwner && <button className="share-btn" onClick={() => setShowShare(true)}>Share</button>}
       </header>
       {showShare && <ShareDialog docId={id} onClose={() => setShowShare(false)} />}
       <input

@@ -1,24 +1,80 @@
-body { font-family: system-ui, sans-serif; margin: 0; color: #222; background: #fafafa; }
-.page { max-width: 820px; margin: 0 auto; padding: 24px; }
-.login { display: flex; flex-direction: column; gap: 10px; max-width: 320px; margin-top: 80px; }
-.topbar { display: flex; align-items: center; gap: 12px; }
-.topbar h1 { margin-right: auto; }
-input, button { font: inherit; padding: 6px 10px; }
-button { cursor: pointer; }
-.error { color: #b00020; }
-.muted, .hint { color: #777; font-size: 0.9em; }
-.doclist { list-style: none; padding: 0; }
-.doclist li { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid #eee; }
-.doclist .link { background: none; border: none; color: #1a56db; text-align: left; padding: 0; margin-right: auto; }
-.topbar a { margin-right: auto; }
-.badge { background: #eef2ff; color: #3730a3; padding: 2px 8px; border-radius: 10px; font-size: 0.85em; }
-.title-input { width: 100%; font-size: 1.6em; font-weight: 600; border: none; background: none; margin: 16px 0 8px; padding: 4px 0; }
-.toolbar { display: flex; gap: 4px; border-bottom: 1px solid #ddd; padding-bottom: 8px; }
-.toolbar button { background: #fff; border: 1px solid #ccc; border-radius: 4px; }
-.toolbar button.active { background: #1a56db; color: #fff; border-color: #1a56db; }
-.editor .tiptap { min-height: 400px; background: #fff; border: 1px solid #ddd; padding: 16px; margin-top: 8px; outline: none; }
-.dialog { background: #fff; border: 1px solid #ccc; border-radius: 8px; padding: 12px 16px; margin: 12px 0; }
+/* Ajaia Docs — simple, clean look. All styling lives in this one file. */
+:root {
+  --bg: #f4f5f7; --card: #fff; --text: #1f2328; --muted: #6b7280;
+  --border: #e5e7eb; --primary: #2563eb; --primary-dark: #1d4ed8; --danger: #dc2626;
+  --radius: 10px; --shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 12px rgba(0,0,0,.04);
+}
+* { box-sizing: border-box; }
+body { font-family: Inter, system-ui, -apple-system, sans-serif; margin: 0; color: var(--text); background: var(--bg); }
+h1, h2, h3, h4 { margin: 0; }
+h2 { font-size: 1rem; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 28px 0 10px; }
+
+.page { max-width: 880px; margin: 0 auto; padding: 24px; }
+
+/* Buttons & inputs */
+button {
+  font: inherit; font-size: .9rem; cursor: pointer; padding: 7px 14px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--card); color: var(--text); transition: background .15s, border-color .15s;
+}
+button:hover:not(:disabled) { background: #f3f4f6; border-color: #d1d5db; }
+button:disabled { opacity: .6; cursor: default; }
+.actions > button:first-child, .login button, .dialog form button, .topbar .share-btn {
+  background: var(--primary); color: #fff; border-color: var(--primary);
+}
+.actions > button:first-child:hover, .login button:hover:not(:disabled), .dialog form button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+input { font: inherit; padding: 9px 12px; border: 1px solid var(--border); border-radius: 8px; background: #fff; }
+input:focus { outline: 2px solid #bfdbfe; border-color: var(--primary); }
+
+.error { color: var(--danger); background: #fef2f2; border: 1px solid #fecaca; padding: 8px 12px; border-radius: 8px; font-size: .9rem; }
+.muted, .hint { color: var(--muted); font-size: .85rem; }
+
+/* Login card */
+.login {
+  display: flex; flex-direction: column; gap: 12px; max-width: 360px; margin: 12vh auto 0;
+  background: var(--card); padding: 32px; border-radius: 14px; box-shadow: var(--shadow); border: 1px solid var(--border);
+}
+.login h1 { text-align: center; margin-bottom: 8px; color: var(--primary); }
+.login .hint { text-align: center; }
+
+/* Top bar */
+.topbar { display: flex; align-items: center; gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.topbar h1 { margin-right: auto; font-size: 1.4rem; color: var(--primary); }
+.topbar a { margin-right: auto; color: var(--primary); text-decoration: none; font-weight: 500; }
+.dialog .topbar { border: none; margin: 0; padding: 0 0 12px; }
+.dialog .topbar h3 { margin-right: auto; }
+
+.actions, .upload { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+/* Document lists as cards */
+.doclist { list-style: none; padding: 0; margin: 0; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.doclist li { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.doclist li:last-child { border-bottom: none; }
+.doclist li:hover { background: #f9fafb; }
+.doclist li span:first-child { margin-right: auto; }
+.doclist .link { background: none; border: none; color: var(--text); font-weight: 600; text-align: left; padding: 0; margin-right: auto; }
+.doclist .link::before { content: "📄 "; }
+.doclist .link:hover { color: var(--primary); background: none; }
+
+/* Editor */
+.badge { background: #eef2ff; color: #3730a3; padding: 3px 10px; border-radius: 999px; font-size: .8rem; font-weight: 500; }
+.title-input { width: 100%; font-size: 1.8rem; font-weight: 700; border: none; background: none; margin: 4px 0 12px; padding: 4px 0; }
+.title-input:focus { outline: none; border-bottom: 2px solid var(--primary); }
+.toolbar {
+  display: flex; gap: 4px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--border);
+  border-radius: var(--radius) var(--radius) 0 0; padding: 8px; position: sticky; top: 0; z-index: 1;
+}
+.toolbar button { border: 1px solid transparent; min-width: 38px; font-weight: 600; }
+.toolbar button.active { background: #dbeafe; color: var(--primary-dark); border-color: #bfdbfe; }
+.editor .tiptap {
+  min-height: 60vh; background: var(--card); border: 1px solid var(--border); border-top: none;
+  border-radius: 0 0 var(--radius) var(--radius); padding: 32px 40px; outline: none; line-height: 1.65; box-shadow: var(--shadow);
+}
+.editor .tiptap p { margin: 0 0 .7em; }
+
+/* Share dialog */
+.dialog { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; margin: 0 0 16px; box-shadow: var(--shadow); }
+.dialog h4 { margin: 16px 0 8px; font-size: .9rem; color: var(--muted); }
 .row { display: flex; gap: 8px; }
 .row input { flex: 1; }
-.doclist li span:first-child { margin-right: auto; }
-.actions, .upload { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
