@@ -7,6 +7,7 @@ import ShareDialog from '../components/ShareDialog'
 import Avatar from '../components/Avatar'
 import Icon from '../components/Icon'
 import { Logo } from '../components/Header'
+import { downloadMarkdown } from '../lib/exportMarkdown'
 import { getDoc, renameDoc, saveContent, validateTitle, type FullDoc } from '../lib/docs'
 
 type SaveStatus = 'saved' | 'saving' | 'error'
@@ -76,14 +77,15 @@ export default function Editor({ userId }: { userId: string }) {
         <p className="muted">Loading document…</p>
       </div>
     )
+  // Same message whether the doc is missing or private, so we never reveal which.
   if (state === 'no-access')
     return (
       <div className="center-screen">
         <div className="card notice">
           <span className="notice-icon"><Icon name="lock" size={28} /></span>
-          <h2>You don't have access</h2>
-          <p className="muted">This document doesn't exist, or it hasn't been shared with you. Ask the owner to share it.</p>
-          <Link to="/" className="btn primary">Back to documents</Link>
+          <h2>Document unavailable</h2>
+          <p className="muted">This document doesn't exist or you don't have access to it.</p>
+          <Link to="/" className="btn primary">Back to my documents</Link>
         </div>
       </div>
     )
@@ -124,6 +126,9 @@ export default function Editor({ userId }: { userId: string }) {
             <span className={`save-status ${status}`}><i />{statusText}</span>
           </div>
         </div>
+        <button className="btn" title="Download as Markdown (.md)" onClick={() => downloadMarkdown(title, editor.getJSON())}>
+          <Icon name="download" /> Export .md
+        </button>
         {isOwner ? (
           <button className="btn primary" onClick={() => setShowShare(true)}><Icon name="share" /> Share</button>
         ) : (

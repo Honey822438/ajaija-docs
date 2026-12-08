@@ -66,6 +66,7 @@ export async function getDoc(id: string): Promise<FullDoc | null> {
     .select(`${SUMMARY_FIELDS}, content`)
     .eq('id', id)
     .maybeSingle()
+  if (error?.code === '22P02') return null // malformed id in the URL: treat like "not found"
   if (error) throw error
   return data as unknown as FullDoc | null
 }

@@ -21,6 +21,18 @@
 - **Automated:** `npm test` gives 11 passing tests, including the RLS integration test against the live Supabase project (Bob before/after sharing, Carol, ownership theft, revoke).
 - **Build:** `tsc` and `vite build` both pass.
 
+## Final hand test and polish
+- **Hand test:** I tested the live Vercel site by hand:
+  - Alice shared a doc with Bob; Bob could edit it and Carol was blocked.
+  - Formatting survived a refresh.
+  - A `.md` import kept its headings and lists.
+  - Everything passed.
+- **Follow-up changes I asked for, with how they were checked:**
+  1. **Live URL** added to the README and SUBMISSION.md.
+  2. **One "unavailable" page.** I decided the error page must not reveal whether a doc exists, so missing docs, private docs and malformed URLs all show the same message. The AI noticed that a malformed id causes a database error that would have shown a different page, so it maps that error to "not found". I checked all three cases in a headless browser.
+  3. **Export to Markdown** (stretch). The converter is written by hand (no new library) and has a unit test. The download was checked in the browser.
+  4. Updated the README and SUBMISSION.md. Then `npm test` (12 passing) and `npm run build` passed before pushing.
+
 ## Notes log (running)
 | Step | AI suggested | My decision | How verified |
 |---|---|---|---|
@@ -29,3 +41,4 @@
 | 3 | Install `@tiptap/extension-underline` (from plan) | Removed: already in StarterKit v3 | Underline button works; build passes |
 | UI | Plain, minimal styling | Rejected as too simple; asked for a polished UI (split login, doc cards, icon toolbar, paper editor, share modal) | Headless-browser screenshots of every screen; no console errors |
 | UI | Load doc content with `setContent` | Screenshot review showed Undo active on load (would wipe the doc). Fixed by loading without adding to undo history | Automated browser check: Undo disabled after load |
+| Final | Hand test passed on live URL | Added the unified "unavailable" page (my wording) and Markdown export | Browser check on 3 URL cases and the download; 12 tests pass |
