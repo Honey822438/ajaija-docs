@@ -13,10 +13,10 @@ Start time: ______
 - [x] Check: `npm run dev` shows the starter page.
 
 ## Step 1 — Database + access rules (40 min)
-- [ ] Run `supabase/schema.sql` in the Supabase SQL editor (profiles, documents, document_shares, triggers).
-- [ ] Run `supabase/policies.sql` (RLS on all tables, rules from CLAUDE.md §4).
-- [ ] Create users Alice, Bob, Carol (auto-confirm). Check `profiles` has 3 rows.
-- [ ] Check in SQL editor / quick script: as Bob, Alice's doc is NOT visible.
+- [x] Run `supabase/schema.sql` in the Supabase SQL editor (profiles, documents, document_shares, triggers).
+- [x] Run `supabase/policies.sql` (RLS on all tables, rules from CLAUDE.md §4).
+- [x] Create users Alice, Bob, Carol (auto-confirm). Check `profiles` has 3 rows.
+- [x] Check in SQL editor / quick script: as Bob, Alice's doc is NOT visible.
 
 ## Step 2 — Login + dashboard (40 min)
 - [ ] Login page (email + password) with error message on wrong password; logout button.
