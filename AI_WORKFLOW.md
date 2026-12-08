@@ -27,3 +27,5 @@
 | 1 | Owner-lock trigger on `documents.owner_id` | Accepted | `access.test.ts`: Bob can't change owner |
 | 2 | SELECT policy using only the `has_doc_access(id)` helper | Rejected after a manual test failed; changed it to check `owner_id = auth.uid()` first | Created a doc as Alice, refreshed |
 | 3 | Install `@tiptap/extension-underline` (from plan) | Removed: already in StarterKit v3 | Underline button works; build passes |
+| UI | Plain, minimal styling | Rejected as too simple; asked for a polished UI (split login, doc cards, icon toolbar, paper editor, share modal) | Headless-browser screenshots of every screen; no console errors |
+| UI | Load doc content with `setContent` | Screenshot review showed Undo active on load (would wipe the doc). Fixed by loading without adding to undo history | Automated browser check: Undo disabled after load |
