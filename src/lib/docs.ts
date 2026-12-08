@@ -56,3 +56,21 @@ export async function renameDoc(id: string, title: string): Promise<void> {
   const { error } = await supabase.from('documents').update({ title: title.trim() }).eq('id', id)
   if (error) throw error
 }
+
+export type FullDoc = DocSummary & { content: object }
+
+/** Returns null when the doc doesn't exist OR the user has no access (RLS hides it). */
+export async function getDoc(id: string): Promise<FullDoc | null> {
+  const { data, error } = await supabase
+    .from('documents')
+    .select(`${SUMMARY_FIELDS}, content`)
+    .eq('id', id)
+    .maybeSingle()
+  if (error) throw error
+  return data as unknown as FullDoc | null
+}
+
+export async function saveContent(id: string, content: object): Promise<void> {
+  const { error } = await supabase.from('documents').update({ content }).eq('id', id)
+  if (error) throw error
+}

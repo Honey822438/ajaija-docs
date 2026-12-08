@@ -26,12 +26,12 @@ Start time: ______
 - [x] Check: create 2 docs as Alice, refresh — still there.
 
 ## Step 3 — Editor (60 min)
-- [ ] TipTap editor page `/doc/:id` loads content JSON.
-- [ ] Toolbar: Bold, Italic, Underline, H1, H2, Bullet list, Numbered list (active state highlighted).
-- [ ] Auto-save 1 s after typing stops + "Saving… / Saved / Error saving" indicator.
-- [ ] Editable title at the top.
-- [ ] Badge: "Owned by you" or "Shared with you by alice@…".
-- [ ] Check: format text, refresh, formatting is preserved.
+- [x] TipTap editor page `/doc/:id` loads content JSON.
+- [x] Toolbar: Bold, Italic, Underline, H1, H2, Bullet list, Numbered list (active state highlighted).
+- [x] Auto-save 1 s after typing stops + "Saving… / Saved / Error saving" indicator.
+- [x] Editable title at the top.
+- [x] Badge: "Owned by you" or "Shared with you by alice@…".
+- [x] Check: format text, refresh, formatting is preserved.
 
 ## Step 4 — DEPLOY EARLY (30 min)
 - [ ] Push to GitHub, import into Vercel, add the two env vars.
