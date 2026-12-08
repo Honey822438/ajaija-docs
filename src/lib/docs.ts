@@ -74,3 +74,42 @@ export async function saveContent(id: string, content: object): Promise<void> {
   const { error } = await supabase.from('documents').update({ content }).eq('id', id)
   if (error) throw error
 }
+
+// ---------- Sharing ----------
+
+export type Share = { user_id: string; email: string }
+
+export async function listShares(docId: string): Promise<Share[]> {
+  const { data, error } = await supabase
+    .from('document_shares')
+    .select('user_id, user:profiles!document_shares_user_id_fkey(email)')
+    .eq('document_id', docId)
+  if (error) throw error
+  const rows = (data ?? []) as unknown as { user_id: string; user: { email: string } | null }[]
+  return rows.map((r) => ({ user_id: r.user_id, email: r.user?.email ?? '' }))
+}
+
+/** Share by email. Friendly errors for: empty, yourself, unknown user, already shared. */
+export async function shareDoc(docId: string, email: string): Promise<void> {
+  const clean = email.trim().toLowerCase()
+  if (!clean) throw new Error('Enter an email address.')
+  const { data: me } = await supabase.auth.getUser()
+  if (me.user?.email?.toLowerCase() === clean) throw new Error("You can't share a document with yourself.")
+
+  const { data: profile, error: findError } = await supabase
+    .from('profiles').select('id').ilike('email', clean).maybeSingle()
+  if (findError) throw findError
+  if (!profile) throw new Error(`No user found with email ${clean}.`)
+
+  const { error } = await supabase
+    .from('document_shares')
+    .insert({ document_id: docId, user_id: profile.id, role: 'editor' })
+  if (error?.code === '23505') throw new Error('Already shared with this user.')
+  if (error) throw error
+}
+
+export async function unshareDoc(docId: string, userId: string): Promise<void> {
+  const { error } = await supabase
+    .from('document_shares').delete().eq('document_id', docId).eq('user_id', userId)
+  if (error) throw error
+}

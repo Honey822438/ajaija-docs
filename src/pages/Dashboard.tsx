@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../lib/supabase'
+import UploadButton from '../components/UploadButton'
 import { createDoc, listDocs, renameDoc, validateTitle, type DocSummary } from '../lib/docs'
 
 export default function Dashboard({ email }: { email: string }) {
@@ -57,7 +58,10 @@ export default function Dashboard({ email }: { email: string }) {
         <button onClick={() => supabase.auth.signOut()}>Log out</button>
       </header>
 
-      <button onClick={handleNew}>+ New document</button>
+      <div className="actions">
+        <button onClick={handleNew}>+ New document</button>
+        <UploadButton />
+      </div>
       {error && <p className="error">{error}</p>}
       {loading ? (
         <p>Loading documents…</p>

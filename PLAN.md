@@ -40,21 +40,21 @@ Start time: ______
 - [ ] Check on the live URL: login as Alice, create and edit a doc.
 
 ## Step 5 — Sharing (45 min)
-- [ ] Share dialog (owner only): enter email → find profile → insert share. Errors: unknown email, yourself, already shared.
-- [ ] List current shares with "Remove" button.
-- [ ] Check in two browsers: Alice shares with Bob → Bob sees it under "Shared with me" and can edit; Carol cannot open the URL (friendly "no access" page).
+- [x] Share dialog (owner only): enter email → find profile → insert share. Errors: unknown email, yourself, already shared.
+- [x] List current shares with "Remove" button.
+- [x] Check in two browsers: Alice shares with Bob → Bob sees it under "Shared with me" and can edit; Carol cannot open the URL (friendly "no access" page).
 
 ## Step 6 — File upload (30 min)
-- [ ] "Import file" button on dashboard: accepts `.txt,.md`, max 1 MB; label shows "Supported: .txt, .md (max 1 MB)".
-- [ ] `.md` → HTML (marked) → new doc; `.txt` → paragraphs → new doc; title = file name.
-- [ ] Clear error for wrong type / too big / empty file.
-- [ ] Check: import a .md with headings and a list — formatting appears.
+- [x] "Import file" button on dashboard: accepts `.txt,.md`, max 1 MB; label shows "Supported: .txt, .md (max 1 MB)".
+- [x] `.md` → HTML (marked) → new doc; `.txt` → paragraphs → new doc; title = file name.
+- [x] Clear error for wrong type / too big / empty file.
+- [x] Check: import a .md with headings and a list — formatting appears.
 
 ## Step 7 — Tests + error handling (30 min)
-- [ ] `tests/importFile.test.ts`: md heading/list conversion; rejects .pdf and >1 MB.
-- [ ] `tests/access.test.ts`: as Bob, Alice's doc not readable → Alice shares → Bob can read → Carol still cannot.
+- [x] `tests/importFile.test.ts`: md heading/list conversion; rejects .pdf and >1 MB.
+- [x] `tests/access.test.ts`: as Bob, Alice's doc not readable → Alice shares → Bob can read → Carol still cannot.
       (Runs against the Supabase project using the test users; document how to run in README.)
-- [ ] `npm test` passes. Basic loading/error states everywhere.
+- [x] `npm test` passes. Basic loading/error states everywhere.
 
 ## Step 8 — Docs, video, submission (45 min)
 - [ ] **README.md**: what it is, live URL, test accounts, local setup (env vars, SQL files), how to run tests,

@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit' // v3 StarterKit already includes Underline
 import Toolbar from '../components/Toolbar'
+import ShareDialog from '../components/ShareDialog'
 import { getDoc, renameDoc, saveContent, validateTitle, type FullDoc } from '../lib/docs'
 
 type SaveStatus = 'saved' | 'saving' | 'error'
@@ -15,6 +16,7 @@ export default function Editor({ userId }: { userId: string }) {
   const [status, setStatus] = useState<SaveStatus>('saved')
   const [title, setTitle] = useState('')
   const [titleError, setTitleError] = useState('')
+  const [showShare, setShowShare] = useState(false)
   const timer = useRef<number | undefined>(undefined)
 
   const editor = useEditor({
@@ -84,7 +86,9 @@ export default function Editor({ userId }: { userId: string }) {
         <Link to="/">← Documents</Link>
         <span className="badge">{isOwner ? 'Owned by you' : `Shared with you by ${doc.owner?.email}`}</span>
         <span className={status === 'error' ? 'error' : 'muted'}>{statusText}</span>
+        {isOwner && <button onClick={() => setShowShare(true)}>Share</button>}
       </header>
+      {showShare && <ShareDialog docId={id} onClose={() => setShowShare(false)} />}
       <input
         className="title-input"
         value={title}
