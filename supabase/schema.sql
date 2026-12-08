@@ -35,6 +35,11 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function handle_new_user();
 
+-- Backfill: users created BEFORE this trigger existed also get a profile (safe to re-run).
+insert into public.profiles (id, email)
+select id, email from auth.users
+on conflict (id) do nothing;
+
 -- Keep updated_at fresh on every document update.
 create function set_updated_at() returns trigger language plpgsql as $$
 begin
