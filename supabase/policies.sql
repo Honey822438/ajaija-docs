@@ -25,9 +25,13 @@ create policy "profiles readable by logged-in users" on profiles
 
 -- documents
 create policy "read own or shared docs" on documents
-  for select to authenticated using (has_doc_access(id));
+  for select to authenticated using (owner_id = auth.uid() or has_doc_access(id));
 create policy "update own or shared docs" on documents
-  for update to authenticated using (has_doc_access(id)) with check (has_doc_access(id));
+  for update to authenticated
+  using (owner_id = auth.uid() or has_doc_access(id))
+  with check (owner_id = auth.uid() or has_doc_access(id));
+-- Note: "owner_id = auth.uid()" is checked directly on the row because the helper
+-- function cannot see a row inserted in the same statement (insert ... returning).
 create policy "create docs as yourself" on documents
   for insert to authenticated with check (owner_id = auth.uid());
 create policy "only owner deletes" on documents

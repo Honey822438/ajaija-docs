@@ -19,11 +19,11 @@ Start time: ______
 - [x] Check in SQL editor / quick script: as Bob, Alice's doc is NOT visible.
 
 ## Step 2 — Login + dashboard (40 min)
-- [ ] Login page (email + password) with error message on wrong password; logout button.
-- [ ] Dashboard: **"My documents"** and **"Shared with me"** lists (title, updated time, owner email for shared).
-- [ ] "New document" button → creates doc → opens editor.
-- [ ] Rename (inline or dialog) with validation (1–200 chars, not empty).
-- [ ] Check: create 2 docs as Alice, refresh — still there.
+- [x] Login page (email + password) with error message on wrong password; logout button.
+- [x] Dashboard: **"My documents"** and **"Shared with me"** lists (title, updated time, owner email for shared).
+- [x] "New document" button → creates doc → opens editor.
+- [x] Rename (inline or dialog) with validation (1–200 chars, not empty).
+- [x] Check: create 2 docs as Alice, refresh — still there.
 
 ## Step 3 — Editor (60 min)
 - [ ] TipTap editor page `/doc/:id` loads content JSON.

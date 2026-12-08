@@ -1,0 +1,58 @@
+import { supabase } from './supabase'
+
+// All database calls live here so pages stay simple.
+
+export type DocSummary = {
+  id: string
+  title: string
+  updated_at: string
+  owner_id: string
+  owner: { email: string } | null
+}
+
+const SUMMARY_FIELDS = 'id, title, updated_at, owner_id, owner:profiles!documents_owner_id_fkey(email)'
+
+/** Returns an error message, or null if the title is valid. */
+export function validateTitle(title: string): string | null {
+  const t = title.trim()
+  if (t.length === 0) return 'Title cannot be empty.'
+  if (t.length > 200) return 'Title must be 200 characters or fewer.'
+  return null
+}
+
+async function currentUserId(): Promise<string> {
+  const { data } = await supabase.auth.getUser()
+  if (!data.user) throw new Error('You are not logged in.')
+  return data.user.id
+}
+
+/** RLS already limits rows to docs I own or that are shared with me; we split them here. */
+export async function listDocs(): Promise<{ mine: DocSummary[]; shared: DocSummary[] }> {
+  const me = await currentUserId()
+  const { data, error } = await supabase
+    .from('documents')
+    .select(SUMMARY_FIELDS)
+    .order('updated_at', { ascending: false })
+  if (error) throw error
+  const docs = (data ?? []) as unknown as DocSummary[]
+  return {
+    mine: docs.filter((d) => d.owner_id === me),
+    shared: docs.filter((d) => d.owner_id !== me),
+  }
+}
+
+export async function createDoc(title = 'Untitled document', content?: object): Promise<string> {
+  const me = await currentUserId()
+  const row: Record<string, unknown> = { owner_id: me, title: title.trim() }
+  if (content) row.content = content
+  const { data, error } = await supabase.from('documents').insert(row).select('id').single()
+  if (error) throw error
+  return data.id
+}
+
+export async function renameDoc(id: string, title: string): Promise<void> {
+  const problem = validateTitle(title)
+  if (problem) throw new Error(problem)
+  const { error } = await supabase.from('documents').update({ title: title.trim() }).eq('id', id)
+  if (error) throw error
+}
