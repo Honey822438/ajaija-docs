@@ -16,7 +16,7 @@ export default function App() {
     return () => data.subscription.unsubscribe()
   }, [])
 
-  if (session === undefined) return <p className="page">Loading…</p>
+  if (session === undefined) return <div className="center-screen"><div className="spinner" /></div>
   if (!session) return <Login />
 
   return (

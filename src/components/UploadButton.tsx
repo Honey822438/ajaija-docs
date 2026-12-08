@@ -4,20 +4,21 @@ import { generateJSON } from '@tiptap/core'
 import StarterKit from '@tiptap/starter-kit'
 import { fileToHtml, validateFile } from '../lib/importFile'
 import { createDoc } from '../lib/docs'
+import Icon from './Icon'
 
-export default function UploadButton() {
+// Picks a .txt/.md file, converts it to TipTap JSON, and creates a new document from it.
+export default function UploadButton({ onError }: { onError: (message: string) => void }) {
   const input = useRef<HTMLInputElement>(null)
   const navigate = useNavigate()
-  const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
 
   async function handleFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
     e.target.value = '' // allow picking the same file again
     if (!file) return
-    setError('')
+    onError('')
     const problem = validateFile(file.name, file.size)
-    if (problem) return setError(problem)
+    if (problem) return onError(problem)
 
     setBusy(true)
     try {
@@ -26,19 +27,18 @@ export default function UploadButton() {
       const id = await createDoc(title, content)
       navigate(`/doc/${id}`)
     } catch (err) {
-      setError((err as Error).message)
+      onError((err as Error).message)
       setBusy(false)
     }
   }
 
   return (
-    <span className="upload">
-      <button onClick={() => input.current?.click()} disabled={busy}>
-        {busy ? 'Importing…' : 'Import file'}
+    <>
+      <button className="btn" onClick={() => input.current?.click()} disabled={busy}
+        title="Supported: .txt, .md (max 1 MB)">
+        <Icon name="upload" /> {busy ? 'Importing…' : 'Import file'}
       </button>
-      <span className="muted">Supported: .txt, .md (max 1 MB)</span>
       <input ref={input} type="file" accept=".txt,.md" hidden onChange={handleFile} />
-      {error && <p className="error">{error}</p>}
-    </span>
+    </>
   )
 }

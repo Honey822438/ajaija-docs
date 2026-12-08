@@ -4,6 +4,9 @@ import { EditorContent, useEditor } from '@tiptap/react'
 import StarterKit from '@tiptap/starter-kit' // v3 StarterKit already includes Underline
 import Toolbar from '../components/Toolbar'
 import ShareDialog from '../components/ShareDialog'
+import Avatar from '../components/Avatar'
+import Icon from '../components/Icon'
+import { Logo } from '../components/Header'
 import { getDoc, renameDoc, saveContent, validateTitle, type FullDoc } from '../lib/docs'
 
 type SaveStatus = 'saved' | 'saving' | 'error'
@@ -45,7 +48,8 @@ export default function Editor({ userId }: { userId: string }) {
         if (!d) return setState('no-access')
         setDoc(d)
         setTitle(d.title)
-        editor.commands.setContent(d.content, { emitUpdate: false })
+        // Load without recording an undo step (otherwise Undo would wipe the doc).
+        editor.chain().setMeta('addToHistory', false).setContent(d.content, { emitUpdate: false }).run()
         setState('ready')
       })
       .catch(() => setState('error'))
@@ -65,41 +69,74 @@ export default function Editor({ userId }: { userId: string }) {
     }
   }
 
-  if (state === 'loading') return <p className="page">Loading document…</p>
+  if (state === 'loading')
+    return (
+      <div className="center-screen">
+        <div className="spinner" />
+        <p className="muted">Loading document…</p>
+      </div>
+    )
   if (state === 'no-access')
     return (
-      <div className="page">
-        <h2>No access</h2>
-        <p>This document doesn't exist or hasn't been shared with you.</p>
-        <Link to="/">← Back to documents</Link>
+      <div className="center-screen">
+        <div className="card notice">
+          <span className="notice-icon"><Icon name="lock" size={28} /></span>
+          <h2>You don't have access</h2>
+          <p className="muted">This document doesn't exist, or it hasn't been shared with you. Ask the owner to share it.</p>
+          <Link to="/" className="btn primary">Back to documents</Link>
+        </div>
       </div>
     )
   if (state === 'error' || !doc || !editor)
-    return <p className="page error">Could not load this document. <Link to="/">Back</Link></p>
+    return (
+      <div className="center-screen">
+        <div className="card notice">
+          <h2>Something went wrong</h2>
+          <p className="muted">We couldn't load this document. Check your connection and try again.</p>
+          <Link to="/" className="btn primary">Back to documents</Link>
+        </div>
+      </div>
+    )
 
   const isOwner = doc.owner_id === userId
+  const ownerEmail = doc.owner?.email ?? 'unknown'
   const statusText = { saved: 'Saved', saving: 'Saving…', error: 'Error saving' }[status]
 
   return (
-    <div className="page">
-      <header className="topbar">
-        <Link to="/">← Documents</Link>
-        <span className="badge">{isOwner ? 'Owned by you' : `Shared with you by ${doc.owner?.email}`}</span>
-        <span className={status === 'error' ? 'error' : 'muted'}>{statusText}</span>
-        {isOwner && <button className="share-btn" onClick={() => setShowShare(true)}>Share</button>}
+    <div className="editor-screen">
+      <header className="editor-header">
+        <Link to="/" className="btn ghost icon-only" title="Back to documents"><Icon name="back" /></Link>
+        <Logo />
+        <div className="title-wrap">
+          <input
+            className="title-input"
+            aria-label="Document title"
+            value={title}
+            onChange={(e) => setTitle(e.target.value)}
+            onBlur={saveTitle}
+            onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
+            maxLength={200}
+          />
+          <div className="title-meta">
+            <span className={`badge ${isOwner ? '' : 'shared'}`}>
+              {isOwner ? 'Owned by you' : <>Shared with you by <b>{ownerEmail}</b></>}
+            </span>
+            <span className={`save-status ${status}`}><i />{statusText}</span>
+          </div>
+        </div>
+        {isOwner ? (
+          <button className="btn primary" onClick={() => setShowShare(true)}><Icon name="share" /> Share</button>
+        ) : (
+          <Avatar email={ownerEmail} />
+        )}
       </header>
-      {showShare && <ShareDialog docId={id} onClose={() => setShowShare(false)} />}
-      <input
-        className="title-input"
-        value={title}
-        onChange={(e) => setTitle(e.target.value)}
-        onBlur={saveTitle}
-        onKeyDown={(e) => e.key === 'Enter' && e.currentTarget.blur()}
-        maxLength={200}
-      />
-      {titleError && <p className="error">{titleError}</p>}
-      <Toolbar editor={editor} />
-      <EditorContent editor={editor} className="editor" />
+      {titleError && <p className="error floating">{titleError}</p>}
+      {showShare && <ShareDialog docId={id} ownerEmail={ownerEmail} onClose={() => setShowShare(false)} />}
+
+      <div className="toolbar-bar"><Toolbar editor={editor} /></div>
+      <main className="paper-wrap">
+        <EditorContent editor={editor} className="paper" />
+      </main>
     </div>
   )
 }
